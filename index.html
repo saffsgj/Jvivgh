@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مشغل بث مباشر</title>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+video {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+}
+</style>
+
+</head>
+<body>
+
+<video id="video" controls autoplay muted></video>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<script>
+const video = document.getElementById('video');
+const videoSrc = "https://ali.albesriali8.workers.dev/?url=https://stream.supertv.gg:3001/supertv/sport/stv1/ch1/ch1_720.m3u8";
+
+if (Hls.isSupported()) {
+    const hls = new Hls();
+    hls.loadSource(videoSrc);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, function () {
+        video.play();
+    });
+} else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    video.src = videoSrc;
+    video.addEventListener('loadedmetadata', function () {
+        video.play();
+    });
+}
+
+// 🔊 فتح الصوت بعد 5 ثواني
+setTimeout(() => {
+    video.muted = false;
+}, 5000);
+
+</script>
+
+</body>
+</html>
